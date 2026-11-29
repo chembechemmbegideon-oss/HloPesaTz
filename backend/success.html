@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HaloPesa Tanzania – Imefanikiwa</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand-red:#cc3300;
+    --brand-orange:#ff6600;
+    --brand-amber:#ff9900;
+    --brand-yellow:#ffdd00;
+    --grad:linear-gradient(135deg,#ff6600,#ff9900);
+    --page-bg:#EBEBEB;
+    --text-dark:#1C1C1C;
+    --text-mid:#444;
+    --text-light:#888;
+    --radius:14px;
+    --shadow-card:0 6px 28px rgba(0,0,0,0.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--page-bg);
+    color:var(--text-dark);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    overflow-x:hidden;
+  }
+
+  /* ══════════ NAVBAR ══════════ */
+  .navbar{
+    background:var(--brand-red);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0 16px;
+    height:58px;
+    position:relative;
+    flex-shrink:0;
+    box-shadow:0 2px 12px rgba(204,51,0,0.25);
+  }
+  .hp-logo-sm{display:flex;align-items:center;gap:8px}
+  .hp-logo-sm svg{width:28px;height:28px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.15))}
+  .hp-logo-sm .brand{font-size:1.18rem;font-weight:800;color:#fff;letter-spacing:-.02em}
+  .hp-logo-sm .brand span{color:var(--brand-yellow)}
+
+  /* ══════════ LANGUAGE SELECTOR ══════════ */
+  .lang-selector{
+    position:absolute;
+    right:14px;
+    top:50%;
+    transform:translateY(-50%);
+    display:flex;
+    background:rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:20px;
+    padding:3px;
+    gap:2px;
+    backdrop-filter:blur(6px);
+  }
+  .lang-btn{
+    background:transparent;
+    border:none;
+    color:rgba(255,255,255,.75);
+    font-family:'Inter',sans-serif;
+    font-size:.72rem;
+    font-weight:800;
+    letter-spacing:.05em;
+    padding:5px 11px;
+    border-radius:16px;
+    cursor:pointer;
+    transition:background .2s,color .2s;
+    display:flex;
+    align-items:center;
+    gap:4px;
+  }
+  .lang-btn:hover{color:#fff}
+  .lang-btn.active{
+    background:#fff;
+    color:var(--brand-red);
+    box-shadow:0 2px 6px rgba(0,0,0,.15);
+  }
+  .lang-flag{font-size:.85rem;line-height:1}
+
+  /* ══════════ MAIN CENTER ══════════ */
+  .main-center{
+    flex:1;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:32px 16px;
+  }
+  .card{
+    width:100%;
+    max-width:480px;
+    background:#fff;
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-card);
+    padding:40px 30px;
+    border:1px solid rgba(0,0,0,.03);
+    text-align:center;
+    animation:fadeIn .35s ease;
+  }
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ══════════ SUCCESS ICON ══════════ */
+  .success-icon{
+    width:90px;height:90px;border-radius:50%;
+    background:var(--grad);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 20px;
+    font-size:2.6rem;color:#fff;
+    box-shadow:0 10px 30px rgba(255,102,0,.45);
+    animation:pop .5s ease;
+  }
+  @keyframes pop{
+    0%{transform:scale(.6);opacity:0}
+    60%{transform:scale(1.08)}
+    100%{transform:scale(1);opacity:1}
+  }
+
+  .title{
+    font-size:1.4rem;font-weight:800;
+    color:var(--brand-red);margin-bottom:14px;
+  }
+  .msg{
+    font-size:.95rem;color:var(--text-mid);
+    line-height:1.7;font-weight:500;margin-bottom:24px;
+    padding:0 4px;
+  }
+
+  /* ══════════ AMOUNT BOX ══════════ */
+  .amount-box{
+    background:linear-gradient(135deg,#fff8f0,#ffeed9);
+    border:1.5px dashed var(--brand-orange);
+    border-radius:12px;padding:20px;margin-bottom:24px;
+  }
+  .amount-label{
+    font-size:.72rem;font-weight:700;color:var(--text-light);
+    letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;
+  }
+  .amount{
+    font-size:2rem;font-weight:800;
+    color:var(--brand-orange);letter-spacing:-.02em;
+  }
+
+  /* ══════════ DETAILS ══════════ */
+  .details{
+    background:#f9f9f9;
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:24px;
+    text-align:left;
+  }
+  .detail-row{
+    display:flex;justify-content:space-between;
+    font-size:.85rem;padding:6px 0;
+    border-bottom:1px solid #eee;
+  }
+  .detail-row:last-child{border-bottom:none}
+  .detail-label{color:var(--text-light);font-weight:500}
+  .detail-value{color:var(--text-dark);font-weight:700}
+  .detail-value.ok{color:#16a34a}
+
+  /* ══════════ BUTTON ══════════ */
+  .btn-grad{
+    display:inline-block;
+    background:var(--grad);color:#fff;border:none;
+    border-radius:9px;padding:14px 32px;
+    font-size:.9rem;font-weight:700;letter-spacing:.06em;
+    cursor:pointer;text-decoration:none;
+    font-family:'Inter',sans-serif;
+    box-shadow:0 6px 18px rgba(255,102,0,.3);
+    transition:transform .15s,box-shadow .2s;
+  }
+  .btn-grad:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(255,102,0,.38)}
+
+  /* ══════════ FOOTER ══════════ */
+  .pg-footer{
+    margin-top:auto;padding:16px;text-align:center;
+    font-size:.78rem;color:var(--text-light);
+    background:#fff;border-top:1px solid #eee;
+    flex-shrink:0;font-weight:500;
+  }
+
+  /* ══════════ RESPONSIVE ══════════ */
+  @media(max-width:500px){
+    .card{padding:30px 20px}
+    .title{font-size:1.2rem}
+    .msg{font-size:.88rem}
+    .amount{font-size:1.7rem}
+    .success-icon{width:78px;height:78px;font-size:2.2rem}
+    .lang-btn{padding:5px 9px;font-size:.68rem}
+    .lang-flag{display:none}
+  }
+</style>
+</head>
+<body>
+
+  <!-- ══════════ NAVBAR ══════════ -->
+  <div class="navbar">
+    <div class="hp-logo-sm">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="20" fill="#ff6600"/>
+        <path d="M10 28 Q20 8 30 28" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <circle cx="20" cy="20" r="4" fill="#ffdd00"/>
+      </svg>
+      <div class="brand">Halo<span>Pesa</span></div>
+    </div>
+
+    <div class="lang-selector">
+      <button class="lang-btn active" id="btnSW" onclick="setLang('sw')">
+        <span class="lang-flag">🇹🇿</span> SW
+      </button>
+      <button class="lang-btn" id="btnEN" onclick="setLang('en')">
+        <span class="lang-flag">🇬🇧</span> EN
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════ MAIN CARD ══════════ -->
+  <div class="main-center">
+    <div class="card">
+
+      <div class="success-icon">✓</div>
+
+      <h1 class="title" id="t-title">Imefanikiwa!</h1>
+
+      <p class="msg" id="t-msg">
+        Hongera! Ofa yako imethibitishwa kikamilifu. Pesa itaingizwa kwenye akaunti yako hivi karibuni.
+      </p>
+
+      <div class="amount-box">
+        <div class="amount-label" id="t-amount-label">Kiasi cha Ofa</div>
+        <div class="amount">TZS 500,000</div>
+      </div>
+
+      <div class="details">
+        <div class="detail-row">
+          <span class="detail-label" id="t-lbl-status">Hali</span>
+          <span class="detail-value ok" id="t-val-status">Imethibitishwa</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label" id="t-lbl-time">Muda</span>
+          <span class="detail-value" id="t-val-time">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label" id="t-lbl-ref">Kumbukumbu</span>
+          <span class="detail-value" id="t-val-ref">—</span>
+        </div>
+      </div>
+
+      <a href="https://halopesa.co.tz/" class="btn-grad" id="t-btn">ENDA KWENYE HALOPESA</a>
+
+    </div>
+  </div>
+
+  <div class="pg-footer" id="t-footer">© 2026 HaloPesa Tanzania</div>
+
+<script>
+  /* ══════════════════════════════════════════════════════════
+     TRANSLATIONS
+     ══════════════════════════════════════════════════════════ */
+  const T = {
+    sw: {
+      title: 'Imefanikiwa!',
+      msg: 'Hongera! Ofa yako imethibitishwa kikamilifu. Pesa itaingizwa kwenye akaunti yako hivi karibuni.',
+      amountLabel: 'Kiasi cha Ofa',
+      lblStatus: 'Hali',
+      valStatus: 'Imethibitishwa',
+      lblTime: 'Muda',
+      lblRef: 'Kumbukumbu',
+      btn: 'ENDA KWENYE HALOPESA',
+      footer: '© 2026 HaloPesa Tanzania'
+    },
+    en: {
+      title: 'Success!',
+      msg: 'Congratulations! Your offer has been fully verified. The money will be credited to your account shortly.',
+      amountLabel: 'Offer Amount',
+      lblStatus: 'Status',
+      valStatus: 'Verified',
+      lblTime: 'Time',
+      lblRef: 'Reference',
+      btn: 'GO TO HALOPESA',
+      footer: '© 2026 HaloPesa Tanzania'
+    }
+  };
+
+  let currentLang = 'sw';
+
+  /* ══════════════════════════════════════════════════════════
+     SET LANGUAGE
+     ══════════════════════════════════════════════════════════ */
+  function setLang(lang){
+    currentLang = lang;
+    const t = T[lang];
+
+    document.getElementById('t-title').textContent = t.title;
+    document.getElementById('t-msg').textContent = t.msg;
+    document.getElementById('t-amount-label').textContent = t.amountLabel;
+    document.getElementById('t-lbl-status').textContent = t.lblStatus;
+    document.getElementById('t-val-status').textContent = t.valStatus;
+    document.getElementById('t-lbl-time').textContent = t.lblTime;
+    document.getElementById('t-lbl-ref').textContent = t.lblRef;
+    document.getElementById('t-btn').textContent = t.btn;
+    document.getElementById('t-footer').textContent = t.footer;
+
+    document.getElementById('btnSW').classList.toggle('active', lang === 'sw');
+    document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+    document.documentElement.lang = lang;
+
+    try { localStorage.setItem('hp_lang', lang); } catch(e){}
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     INIT
+     ══════════════════════════════════════════════════════════ */
+  window.addEventListener('DOMContentLoaded', () => {
+    let saved = 'sw';
+    try { saved = localStorage.getItem('hp_lang') || 'sw'; } catch(e){}
+    setLang(saved);
+
+    /* Show time */
+    const now = new Date();
+    document.getElementById('t-val-time').textContent =
+      now.toLocaleString(saved === 'sw' ? 'sw-TZ' : 'en-GB', {
+        day: '2-digit', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+
+    /* Show reference (from session, or generate) */
+    let ref = '';
+    try { ref = localStorage.getItem('hp_session') || ''; } catch(e){}
+    if (!ref) {
+      ref = 'HP' + Date.now().toString(36).toUpperCase().slice(-8);
+    } else {
+      ref = 'HP' + ref.toUpperCase().slice(0, 8);
+    }
+    document.getElementById('t-val-ref').textContent = ref;
+
+    /* Clear session so back button doesn't re-trigger OTP page */
+    try { localStorage.removeItem('hp_session'); } catch(e){}
+  });
+</script>
+
+</body>
+</html>
