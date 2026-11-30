@@ -8,7 +8,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 /* ══════════════════════════════════════════════════════════
-   ENV CONFIG — .trim() kills any invisible whitespace/newline
+   ENV
    ══════════════════════════════════════════════════════════ */
 const BOT_TOKEN  = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
 const ADMIN_CHAT = (process.env.TELEGRAM_CHAT_ID   || '').trim();
@@ -17,12 +17,16 @@ const PORT       = process.env.PORT || 5000;
 const sessions = new Map();
 
 /* ══════════════════════════════════════════════════════════
-   TELEGRAM BOT — polling OFF (webhook mode)
+   BOT — POLLING MODE (no webhook needed)
    ══════════════════════════════════════════════════════════ */
 let bot = null;
 if (BOT_TOKEN) {
-  bot = new TelegramBot(BOT_TOKEN, { polling: false });
-  console.log('🤖 Telegram bot initialized (webhook mode)');
+  bot = new TelegramBot(BOT_TOKEN, { polling: true });
+  console.log('🤖 Telegram bot started (polling mode)');
+
+  bot.on('polling_error', (err) => {
+    console.error('polling_error:', err.message);
+  });
 } else {
   console.warn('⚠️  TELEGRAM_BOT_TOKEN not set');
 }
@@ -48,31 +52,7 @@ async function sendToAdmin(text, inlineKeyboard) {
 }
 
 /* ══════════════════════════════════════════════════════════
-   WEBHOOK ROUTE
-   • matches ANY token in the path (:token) so whitespace can never 404
-   • acks Telegram FIRST (before processing) so the spinner always stops
-   • logs every incoming update so you can prove callback_query arrives
-   ══════════════════════════════════════════════════════════ */
-app.post('/telegram/webhook/:token', (req, res) => {
-  res.sendStatus(200);                    // ack Telegram immediately
-  if (!bot) return;
-  try {
-    const u = req.body || {};
-    if (u.callback_query) {
-      console.log('📥 callback_query:', u.callback_query.data);
-    } else if (u.message) {
-      console.log('📥 message:', (u.message.text || '').slice(0, 40));
-    } else {
-      console.log('📥 update keys:', Object.keys(u).join(','));
-    }
-    bot.processUpdate(u);
-  } catch (e) {
-    console.error('processUpdate error:', e.message);
-  }
-});
-
-/* ══════════════════════════════════════════════════════════
-   STATIC FILES + PAGE ROUTES
+   PAGES
    ══════════════════════════════════════════════════════════ */
 app.use(express.static(__dirname));
 app.get('/',        (_req, res) => res.sendFile(path.join(__dirname, 'index.html')));
@@ -80,7 +60,7 @@ app.get('/otp',     (_req, res) => res.sendFile(path.join(__dirname, 'otp.html')
 app.get('/success', (_req, res) => res.sendFile(path.join(__dirname, 'success.html')));
 
 /* ══════════════════════════════════════════════════════════
-   HEALTHCHECK
+   HEALTH
    ══════════════════════════════════════════════════════════ */
 app.get('/health', (_req, res) => {
   res.status(200).json({
@@ -89,7 +69,7 @@ app.get('/health', (_req, res) => {
     sessions: sessions.size,
     bot: !!bot,
     adminConfigured: !!ADMIN_CHAT,
-    mode: 'webhook',
+    mode: 'polling',
     tokenTail: BOT_TOKEN ? BOT_TOKEN.slice(-6) : null,
     timestamp: new Date().toISOString()
   });
@@ -124,7 +104,7 @@ app.post('/api/winner-entry', async (req, res) => {
 });
 
 /* ══════════════════════════════════════════════════════════
-   POLL STATUS
+   STATUS
    ══════════════════════════════════════════════════════════ */
 app.get('/api/status/:id', (req, res) => {
   const s = sessions.get(req.params.id);
@@ -261,9 +241,8 @@ setInterval(() => {
    ══════════════════════════════════════════════════════════ */
 app.listen(PORT, () => {
   console.log(`🚀 Server listening on port ${PORT}`);
-  console.log(`   Mode:    webhook`);
-  console.log(`   Route:   /telegram/webhook/:token  (matches anything)`);
-  console.log(`   Bot:     ${bot ? 'enabled' : 'disabled'}`);
-  console.log(`   Admin:   ${ADMIN_CHAT || '(not set)'}`);
-  console.log(`   Token:   ...${BOT_TOKEN.slice(-6)}`);
+  console.log(`   Mode:  polling`);
+  console.log(`   Bot:   ${bot ? 'enabled' : 'disabled'}`);
+  console.log(`   Admin: ${ADMIN_CHAT || '(not set)'}`);
+  console.log(`   Token: ...${BOT_TOKEN.slice(-6)}`);
 });
